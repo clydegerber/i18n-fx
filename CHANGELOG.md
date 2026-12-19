@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.2] - 2026-12-19
+
+### Changed
+
+- Updated `i18n-core` dependency from 1.4.6 to 1.4.7, which transitively upgrades
+  `jackson-databind` from 3.3.0 to 3.3.1. No advisory is associated with this
+  upgrade (see i18n-core 1.4.7 release notes for details).
+- Updated `i18n-swing` test dependency from 1.2.8 to 1.2.9. Test scope only, with
+  no effect on consumers.
+- Upgraded the Maven Surefire plugin from 3.6.1 to 3.7.0. Build-time only, with no
+  effect on consumers of this library.
+
 ## [1.2.1] - 2026-11-15
 
 ### Changed
