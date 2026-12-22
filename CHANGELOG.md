@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- Demo app: a progress update from a directory-size task that has already finished,
+  been cancelled or been replaced no longer puts stale "Computing directory sizes"
+  text back in the status bar. Demo sources only, with no effect on consumers.
+
 ## [1.2.3] - 2026-12-22
 
 ### Changed

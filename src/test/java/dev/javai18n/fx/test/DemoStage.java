@@ -1340,10 +1340,20 @@ public class DemoStage extends LocalizableStage
             @Override
             protected Void call()
             {
+                final Task<Void> self = this;
                 for (int i = 0; i < dirs.size() && !isCancelled(); i++)
                 {
                     final int currentIdx = i + 1;
-                    Platform.runLater(() -> sizeStatusLabel.setText(formatBundleString("ComputingSizesFormat", currentIdx, total)));
+                    // Skip the update if this task finished, was cancelled or was replaced
+                    // before it ran; otherwise stale progress text would overwrite the
+                    // label that the cancellation cleared.
+                    Platform.runLater(() ->
+                    {
+                        if (self == dirSizeTask && !self.isDone())
+                        {
+                            sizeStatusLabel.setText(formatBundleString("ComputingSizesFormat", currentIdx, total));
+                        }
+                    });
                     File dir = dirs.get(i);
                     long size = computeDirSize(dir, this::isCancelled);
                     if (isCancelled()) return null;
