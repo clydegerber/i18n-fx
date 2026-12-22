@@ -6,6 +6,8 @@ This library provides locale-aware JavaFX components that automatically update
 their text, graphics, styles, tooltips, and accessibility attributes
 when the application locale changes.
 
+Documentation, guides and the API reference are at [javai18n.dev](https://javai18n.dev/libraries/fx/).
+
 ## Requirements
 
 - Java 25 or later
