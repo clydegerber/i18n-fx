@@ -151,6 +151,7 @@ public class ResourcefulMenu extends Menu implements Resourceful, LocaleEventLis
 
     /**
      * Unregister this component as a locale-event listener on its resource's source.
+     * See the {@linkplain dev.javai18n.fx package documentation} for when this is needed.
      */
     public void dispose()
     {

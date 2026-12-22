@@ -182,6 +182,7 @@ public class ResourcefulTextArea extends TextArea implements Resourceful, Locale
      * Unregister this component as a locale-event listener on its resource's source.
      * Call this when the component is permanently removed from use to prevent it from
      * being retained in the source's listener list.
+     * See the {@linkplain dev.javai18n.fx package documentation} for when this is needed.
      */
     public void dispose()
     {
