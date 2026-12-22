@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.3] - 2026-12-22
+
+### Changed
+
+- Upgraded `dev.javai18n:i18n-core` from 1.4.7 to 1.5.0. It is a `compile`
+  dependency, so consumers get it too. It adds a configurable bundle-name suffix
+  and stops fetching the `java.util.Properties` DTD over the network when it loads
+  XML bundles.
+- Upgraded JavaFX from 27.0.1 to 27.0.1.1. `javafx-controls`, `javafx-graphics`
+  and `javafx-web` are `compile` dependencies, so consumers get it too;
+  `javafx-fxml` and `javafx-swing` are test scope.
+- Updated `i18n-swing` test dependency from 1.2.9 to 1.2.10. Test scope only, with
+  no effect on consumers.
+- The README links to the renamed `clydegerber/i18n-core` repository.
+- The package has an overview page that explains how to create controls and when
+  to call `dispose()`, and each `dispose()` method links to it.
+
 ## [1.2.2] - 2026-12-19
 
 ### Changed
