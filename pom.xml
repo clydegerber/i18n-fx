@@ -8,7 +8,7 @@
 
     <name>i18n-fx</name>
     <description>JavaFX bindings for the i18n-core internationalization framework, providing locale-aware JavaFX components that automatically update their properties when the application locale changes.</description>
-    <url>https://github.com/clydegerber/i18n-fx</url>
+    <url>https://javai18n.dev/libraries/fx/</url>
 
     <licenses>
         <license>
