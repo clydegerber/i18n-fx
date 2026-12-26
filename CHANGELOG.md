@@ -4,7 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.2.4] - 2026-12-26
+
+### Changed
+
+- Upgraded `dev.javai18n:i18n-core` from 1.5.0 to 1.5.1. It is a `compile`
+  dependency, so consumers get it too. On the class path, it now finds bundles
+  when a framework loads the libraries with a class loader of its own, as in a
+  Spring Boot executable jar or a web application's `WEB-INF/lib`, where the
+  first use of a localized control previously failed. See the i18n-core 1.5.1
+  release notes for details.
+- Updated `i18n-swing` test dependency from 1.2.10 to 1.2.11. Test scope only, with
+  no effect on consumers.
+- The project URL in the POM, which Maven Central shows, now points to the
+  documentation site, https://javai18n.dev/libraries/fx/. The README links to it
+  too.
+- `LICENSE` now contains the official Apache License 2.0 text. The license
+  itself is unchanged.
 
 ### Fixed
 
