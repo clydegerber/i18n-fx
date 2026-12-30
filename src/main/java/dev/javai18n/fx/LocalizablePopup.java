@@ -22,7 +22,6 @@ import javafx.application.Platform;
 import javafx.stage.Popup;
 import dev.javai18n.core.Localizable;
 import dev.javai18n.core.LocalizationDelegate;
-import dev.javai18n.core.NoCallbackRegisteredForModuleException;
 
 /**
  * A LocalizablePopup class that extends {@link Popup} and implements {@link Localizable}.
@@ -118,11 +117,11 @@ public class LocalizablePopup extends Popup implements Localizable
      * Returns the ResourceBundle for the Locale that is currently set for this object.
      *
      * @return The ResourceBundle for the Locale that is currently set for this object.
-     * @throws NoCallbackRegisteredForModuleException if a getBundle callback has not been registered
-     *         for the module.
+     * @throws IllegalStateException on the module path, if the module of a class in this object's hierarchy
+     *         declares no AssociativeResourceBundleProvider as a service.
      */
     @Override
-    public ResourceBundle getResourceBundle() throws NoCallbackRegisteredForModuleException
+    public ResourceBundle getResourceBundle()
     {
         return loc.getResourceBundle();
     }

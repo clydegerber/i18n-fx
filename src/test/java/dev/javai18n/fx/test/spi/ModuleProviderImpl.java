@@ -19,10 +19,10 @@ package dev.javai18n.fx.test.spi;
 import dev.javai18n.core.AssociativeResourceBundleProvider;
 
 /**
- * An AssociativeResourceBundleProvider that implements the ResourceBundleProvider interfaces defined in this module.
+ * The provider that this module declares as a service, through which i18n-core loads the module's bundles. It also
+ * implements DemoStageProvider, which TestDemoStage's direct ResourceBundle.getBundle calls need on the module path.
  */
 public class ModuleProviderImpl extends AssociativeResourceBundleProvider
-        implements AppStageProvider, TestComponentSourceProvider, DemoStageProvider, FXMLContactStageProvider,
-                   SwingInteropStageProvider, DemoPopupProvider
+        implements DemoStageProvider
 {
 }

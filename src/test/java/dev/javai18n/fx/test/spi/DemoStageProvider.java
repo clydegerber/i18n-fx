@@ -16,11 +16,11 @@
 
 package dev.javai18n.fx.test.spi;
 
-import dev.javai18n.fx.spi.LocalizableStageProvider;
+import java.util.spi.ResourceBundleProvider;
 
 /**
  * SPI interface for providing the DemoStage resource bundle.
  */
-public interface DemoStageProvider extends LocalizableStageProvider
+public interface DemoStageProvider extends ResourceBundleProvider
 {
 }

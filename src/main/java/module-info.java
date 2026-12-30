@@ -27,15 +27,6 @@ module dev.javai18n.fx
     requires javafx.web;
     requires transitive dev.javai18n.core;
     exports dev.javai18n.fx;
-    exports dev.javai18n.fx.spi;
     opens dev.javai18n.fx;
-    uses dev.javai18n.fx.spi.LocalizableStageProvider;
-    uses dev.javai18n.fx.spi.FXLoggerProvider;
-    provides dev.javai18n.fx.spi.LocalizableStageProvider
-        with dev.javai18n.fx.spi.ModuleProviderImpl;
-    provides dev.javai18n.fx.spi.FXLoggerProvider
-        with dev.javai18n.fx.spi.ModuleProviderImpl;
-    uses dev.javai18n.fx.spi.LocalizablePopupProvider;
-    provides dev.javai18n.fx.spi.LocalizablePopupProvider
-        with dev.javai18n.fx.spi.ModuleProviderImpl;
+    provides dev.javai18n.core.AssociativeResourceBundleProvider with dev.javai18n.fx.internal.BundleProvider;
 }

@@ -27,22 +27,9 @@ module dev.javai18n.fx.test
     requires dev.javai18n.swing;
     exports dev.javai18n.fx.test;
     opens dev.javai18n.fx.test;
-    uses dev.javai18n.fx.test.spi.AppStageProvider;
-    uses dev.javai18n.fx.test.spi.TestComponentSourceProvider;
-    provides dev.javai18n.fx.test.spi.AppStageProvider
-        with dev.javai18n.fx.test.spi.ModuleProviderImpl;
-    provides dev.javai18n.fx.test.spi.TestComponentSourceProvider
-        with dev.javai18n.fx.test.spi.ModuleProviderImpl;
+    // i18n-core loads this module's bundles through this provider.
+    provides dev.javai18n.core.AssociativeResourceBundleProvider with dev.javai18n.fx.test.spi.ModuleProviderImpl;
+    // For TestDemoStage's direct ResourceBundle.getBundle calls.
     uses dev.javai18n.fx.test.spi.DemoStageProvider;
-    provides dev.javai18n.fx.test.spi.DemoStageProvider
-        with dev.javai18n.fx.test.spi.ModuleProviderImpl;
-    uses dev.javai18n.fx.test.spi.FXMLContactStageProvider;
-    provides dev.javai18n.fx.test.spi.FXMLContactStageProvider
-        with dev.javai18n.fx.test.spi.ModuleProviderImpl;
-    uses dev.javai18n.fx.test.spi.SwingInteropStageProvider;
-    provides dev.javai18n.fx.test.spi.SwingInteropStageProvider
-        with dev.javai18n.fx.test.spi.ModuleProviderImpl;
-    uses dev.javai18n.fx.test.spi.DemoPopupProvider;
-    provides dev.javai18n.fx.test.spi.DemoPopupProvider
-        with dev.javai18n.fx.test.spi.ModuleProviderImpl;
+    provides dev.javai18n.fx.test.spi.DemoStageProvider with dev.javai18n.fx.test.spi.ModuleProviderImpl;
 }
