@@ -9,19 +9,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - **Breaking:** upgraded `dev.javai18n:i18n-core` from 1.5.1 to 2.0.0. It is a
-  `compile` dependency, so consumers get it too. On the module path, a module
-  that contains subclasses of this library's classes now declares a subclass
-  of `AssociativeResourceBundleProvider` as a service, with
-  `provides dev.javai18n.core.AssociativeResourceBundleProvider with ...`, and
-  opens the packages that contain bundle files to `dev.javai18n.core`, in place
-  of a provider interface for each bundle. This library's own bundles load the
-  same way, through the provider its module declares.
+  `compile` dependency, so consumers get it too. On the module path, i18n-core
+  now loads bundles on behalf of the module that contains them, so a module no
+  longer registers a callback. A module that contains subclasses of this
+  library's classes keeps a provider interface for each subclass, declared with
+  `uses` and `provides`, and now also exports the package of those interfaces
+  to `dev.javai18n.core`. This library's own bundles load the same way.
+- Upgraded `dev.javai18n:i18n-swing` from 1.2.11 to 2.0.0. It is a `test`
+  dependency, so consumers are not affected.
 
 ### Removed
 
-- `ModuleResourceBundleCallback`, and the `dev.javai18n.fx.spi` package with
-  `LocalizableStageProvider`, `LocalizablePopupProvider`, `FXLoggerProvider` and
-  `ModuleProviderImpl`. The provider service replaces them.
+- `ModuleResourceBundleCallback`, this library's callback, which i18n-core
+  2.0.0 no longer uses.
 
 ## [1.2.4] - 2026-12-26
 

@@ -14,18 +14,18 @@
  * limitations under the License.
  */
 
-package dev.javai18n.fx.internal;
+package dev.javai18n.fx.spi;
 
 import dev.javai18n.core.AssociativeResourceBundleProvider;
 
 /**
- * The provider that this library's module declares as a service, through which i18n-core loads its bundles on the
- * module path. This package is not exported.
+ * An AssociativeResourceBundleProvider that implements the ResourceBundleProvider interfaces defined in this module.
  */
-public class BundleProvider extends AssociativeResourceBundleProvider
+public class ModuleProviderImpl extends AssociativeResourceBundleProvider
+        implements FXLoggerProvider, LocalizableStageProvider, LocalizablePopupProvider
 {
-    /** Creates a new BundleProvider. Invoked by the service loader. */
-    public BundleProvider()
+    /** Creates a new ModuleProviderImpl. */
+    public ModuleProviderImpl()
     {
     }
 }

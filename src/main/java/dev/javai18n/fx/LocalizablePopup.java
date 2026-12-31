@@ -117,8 +117,6 @@ public class LocalizablePopup extends Popup implements Localizable
      * Returns the ResourceBundle for the Locale that is currently set for this object.
      *
      * @return The ResourceBundle for the Locale that is currently set for this object.
-     * @throws IllegalStateException on the module path, if the module of a class in this object's hierarchy
-     *         declares no AssociativeResourceBundleProvider as a service.
      */
     @Override
     public ResourceBundle getResourceBundle()

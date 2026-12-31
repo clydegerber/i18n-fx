@@ -31,16 +31,21 @@ Documentation, guides and the API reference are at [javai18n.dev](https://javai1
 module my.module
 {
     requires dev.javai18n.fx;
+    exports my.module.pkg.spi to dev.javai18n.core;
     opens my.module.pkg to dev.javai18n.core;
-    provides dev.javai18n.core.AssociativeResourceBundleProvider with my.module.internal.Bundles;
+    uses my.module.pkg.spi.MyStageProvider;
+    provides my.module.pkg.spi.MyStageProvider with my.module.internal.Bundles;
 }
 ```
 
 On the module path, a module that contains subclasses of this library's classes
-declares a subclass of `AssociativeResourceBundleProvider` as a service, and
-opens the packages that contain bundle files to `dev.javai18n.core`, as
-described in the i18n-core documentation. On the class path, nothing needs to be
-declared.
+provides the bundles of each subclass through the provider interface that the
+JDK derives from its name, here `my.module.pkg.spi.MyStageProvider` for
+`my.module.pkg.MyStage`, implemented with a subclass of
+`AssociativeResourceBundleProvider`. It declares each interface with `uses` and
+`provides`, exports their package to `dev.javai18n.core`, and opens the
+packages that contain bundle files to `dev.javai18n.core`, as described in the
+i18n-core documentation. On the class path, nothing needs to be declared.
 
 ## Components
 
