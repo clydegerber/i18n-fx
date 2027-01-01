@@ -17,12 +17,10 @@
 package dev.javai18n.fx;
 
 import dev.javai18n.core.AttributeCollectionResourceBundle;
-import dev.javai18n.core.GetResourceBundleRegistrar;
 
 /**
  * Consolidates module-level registrations for the i18n-fx module.
- * Ensures that the {@link dev.javai18n.core.GetResourceBundleCallback} and
- * {@link dev.javai18n.core.AttributeCollection} package are registered
+ * Ensures that this module's {@link dev.javai18n.core.AttributeCollection} package is registered
  * exactly once, regardless of which class triggers the initialization first.
  */
 public final class FXModuleRegistrar
@@ -45,8 +43,6 @@ public final class FXModuleRegistrar
             {
                 if (!registered)
                 {
-                    GetResourceBundleRegistrar.registerGetResourceBundleCallback(
-                        ModuleResourceBundleCallback.GET_BUNDLE_CALLBACK);
                     AttributeCollectionResourceBundle.registerAttributeCollectionPackage(
                         NodePropertyBundle.class.getPackageName());
                     registered = true;

@@ -27,6 +27,8 @@ module dev.javai18n.fx.test
     requires dev.javai18n.swing;
     exports dev.javai18n.fx.test;
     opens dev.javai18n.fx.test;
+    // Exported so that the JDK uses this module's providers when i18n-core calls getBundle on its behalf.
+    exports dev.javai18n.fx.test.spi to dev.javai18n.core;
     uses dev.javai18n.fx.test.spi.AppStageProvider;
     uses dev.javai18n.fx.test.spi.TestComponentSourceProvider;
     provides dev.javai18n.fx.test.spi.AppStageProvider
