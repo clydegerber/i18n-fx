@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [2.0.0] - 2027-01-01
 
 ### Changed
 
@@ -17,6 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   to `dev.javai18n.core`. This library's own bundles load the same way.
 - Upgraded `dev.javai18n:i18n-swing` from 1.2.11 to 2.0.0. It is a `test`
   dependency, so consumers are not affected.
+- Upgraded the Maven Source plugin from 3.4.0 to 3.5.0. Build-time only, with no
+  effect on consumers.
 
 ### Removed
 
